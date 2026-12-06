@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Japan in 22 seconds — reel</title>
+<style>
+  :root{
+    --red:#E3342F; --ink:#141414; --cream:#F6EFE3; --gold:#F2B705; --green:#2BB673; --blue:#1E5AA8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  body{font-family:"Inter Display","Inter",sans-serif;-webkit-font-smoothing:antialiased}
+  .jp{font-family:"IPAPGothic","IPAGothic",sans-serif}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .scene{position:absolute;inset:0;display:none;overflow:hidden}
+  .cam{position:absolute;inset:0;transform-origin:50% 45%}
+  .bg-red{background:var(--red);color:var(--cream)}
+  .bg-ink{background:var(--ink);color:var(--cream)}
+  .bg-cream{background:var(--cream);color:var(--ink)}
+  .a{will-change:transform,opacity}
+
+  /* big watermark kanji */
+  .kanji{position:absolute;right:-40px;top:180px;font-size:720px;line-height:1;opacity:.08;font-weight:700}
+
+  /* top HUD (kept below the platform's top bar safe zone) */
+  #hud{position:absolute;left:80px;right:80px;top:150px;display:flex;gap:12px;z-index:20}
+  #hud .seg{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}
+  #hud .seg i{display:block;height:100%;width:0;background:#fff}
+  #hud.dark .seg{background:rgba(0,0,0,.15)} #hud.dark .seg i{background:var(--ink)}
+
+  .num{position:absolute;left:80px;top:210px;font-weight:900;font-size:300px;line-height:.9;letter-spacing:-12px}
+  .label{position:absolute;left:86px;top:520px;font-weight:800;font-size:34px;letter-spacing:8px;text-transform:uppercase;opacity:.75}
+  .head{position:absolute;left:80px;right:110px;top:580px;font-weight:900;font-size:118px;line-height:.98;letter-spacing:-3px}
+  .sub{position:absolute;left:84px;right:150px;font-weight:600;font-size:46px;line-height:1.22}
+  .tag{position:absolute;white-space:nowrap;left:80px;padding:22px 34px;border-radius:999px;font-weight:900;font-size:50px;letter-spacing:-.5px}
+  .tag.gold{background:var(--gold);color:var(--ink)}
+  .tag.ink{background:var(--ink);color:var(--cream)}
+  .tag.cream{background:var(--cream);color:var(--ink)}
+  .tag.red{background:var(--red);color:var(--cream)}
+  .fine{position:absolute;left:84px;right:150px;font-size:28px;font-weight:500;opacity:.6}
+
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50;pointer-events:none}
+  .strike{position:relative;display:inline-block}
+  .strike:after{content:"";position:absolute;left:-6px;top:52%;height:12px;background:var(--red);width:var(--w,0%);border-radius:6px}
+  .card{position:absolute;border-radius:36px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="hud"><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div></div>
+
+  <!-- 0 HOOK -->
+  <section class="scene bg-red" data-dur="2">
+    <div class="cam">
+      <svg class="a" data-anim="sun" style="position:absolute;left:190px;top:330px" width="700" height="700"><circle cx="350" cy="350" r="330" fill="#F6EFE3"/></svg>
+      <svg class="a" data-anim="rise" data-in="0.05" style="position:absolute;left:0;top:820px" width="1080" height="560" viewBox="0 0 1080 560">
+        <polygon points="540,0 1080,560 0,560" fill="#141414"/>
+        <polygon points="540,0 650,115 600,100 560,140 520,98 470,125 430,115" fill="#F6EFE3"/>
+      </svg>
+      <div class="jp a" data-anim="pop" data-in="0.1" style="position:absolute;left:0;right:0;top:470px;text-align:center;font-size:250px;font-weight:700;color:var(--red)">日本</div>
+      <div class="a" data-anim="up" data-in="0.25" style="position:absolute;left:70px;right:70px;top:1000px;text-align:center;font-weight:900;font-size:120px;line-height:.95;letter-spacing:-3px;color:var(--cream)">6 HACKS<br>I WISH I KNEW</div>
+      <div class="a tag gold" data-anim="pop" data-in="0.55" style="left:50%;top:1300px;transform-origin:0 50%">🔖 SAVE BEFORE YOU FLY</div>
+    </div>
+  </section>
+
+  <!-- 1 JR PASS -->
+  <section class="scene bg-ink" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">駅</div>
+      <div class="num a" data-anim="left" style="color:var(--red)">01</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Trains</div>
+      <div class="head a" data-anim="up" data-in="0.08">Skip the<br>JR Pass*</div>
+      <div class="card a" data-anim="up" data-in="0.3" style="left:80px;right:110px;top:840px;height:420px;background:#222;padding:40px 44px">
+        <div style="font-size:36px;font-weight:700;opacity:.6">7-day JR Pass</div>
+        <div style="font-size:92px;font-weight:900;letter-spacing:-2px"><span class="strike" data-strike="0.9">¥50,000</span></div>
+        <div style="height:2px;background:rgba(255,255,255,.12);margin:16px 0 18px"></div>
+        <div style="font-size:36px;font-weight:700;opacity:.6">Tokyo → Kyoto → Osaka → Tokyo, single tickets</div>
+        <div style="font-size:92px;font-weight:900;letter-spacing:-2px;color:var(--green)" data-count="29500" data-count-in="1.0" data-prefix="≈ ¥">≈ ¥29,500</div>
+      </div>
+      <div class="tag gold a" data-anim="pop" data-in="1.45" style="top:1310px">You keep ≈ ¥20,000</div>
+      <div class="fine a" data-anim="fade" data-in="1.6" style="top:1435px">*If you're only doing the Golden Route. Pass price rose ~70% in Oct 2023.</div>
+    </div>
+  </section>
+
+  <!-- 2 SUICA -->
+  <section class="scene bg-cream" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">乗</div>
+      <div class="num a" data-anim="left" style="color:var(--red)">02</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Transit</div>
+      <div class="head a" data-anim="up" data-in="0.08">Suica in your<br>iPhone Wallet</div>
+      <svg class="a" data-anim="pop" data-in="0.3" style="position:absolute;left:560px;top:830px" width="400" height="520" viewBox="0 0 400 520">
+        <rect x="70" y="10" width="260" height="500" rx="44" fill="#141414"/>
+        <rect x="86" y="40" width="228" height="440" rx="26" fill="#F6EFE3"/>
+        <rect x="106" y="150" width="188" height="118" rx="14" fill="#2BB673"/>
+        <text x="200" y="222" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="40" fill="#fff">Suica</text>
+        <g class="wave" transform="translate(62 0)" stroke="#E3342F" stroke-width="10" fill="none" stroke-linecap="round">
+          <path d="M20 300 q-30 -50 0 -100"/><path d="M-10 320 q-45 -70 0 -140"/>
+        </g>
+      </svg>
+      <div class="sub a" data-anim="up" data-in="0.45" style="top:880px;right:560px">Tap through trains, buses, lockers &amp; konbini.</div>
+      <div class="tag red a" data-anim="pop" data-in="0.9" style="top:1390px">No ticket queues. Ever.</div>
+      <div class="fine a" data-anim="fade" data-in="1.2" style="top:1510px">Add it in Wallet → + → Transit Card → Suica. Top up with Apple Pay.</div>
+    </div>
+  </section>
+
+  <!-- 3 CASH -->
+  <section class="scene bg-red" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">円</div>
+      <div class="num a" data-anim="left" style="color:var(--cream)">03</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Money</div>
+      <div class="head a" data-anim="up" data-in="0.08">Get yen at<br>7-Eleven ATMs</div>
+      <svg class="a" data-anim="pop" data-in="0.3" style="position:absolute;left:600px;top:850px" width="360" height="420" viewBox="0 0 360 420">
+        <rect x="20" y="120" width="320" height="290" rx="26" fill="#141414"/>
+        <rect x="56" y="160" width="248" height="120" rx="10" fill="#F6EFE3"/>
+        <text x="180" y="238" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="54" fill="#141414">ATM</text>
+        <rect x="80" y="320" width="200" height="16" rx="8" fill="#555"/>
+        <g class="bills">
+          <rect x="100" y="40" width="160" height="80" rx="8" fill="#F2B705"/><text x="180" y="94" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="40" fill="#141414">¥</text>
+        </g>
+      </svg>
+      <div class="sub a" data-anim="up" data-in="0.45" style="top:880px;right:520px">Foreign cards work, 24/7. Lots of shrines, ramen machines &amp; small shops are still cash-only.</div>
+      <div class="tag cream a" data-anim="pop" data-in="0.95" style="top:1300px">Skip airport exchange rates</div>
+    </div>
+  </section>
+
+  <!-- 4 LUGGAGE -->
+  <section class="scene bg-ink" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">荷</div>
+      <div class="num a" data-anim="left" style="color:var(--gold)">04</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Luggage</div>
+      <div class="head a" data-anim="up" data-in="0.08">Ship your<br>suitcase</div>
+      <svg class="a" data-anim="fade" data-in="0.25" style="position:absolute;left:80px;top:840px" width="890" height="250" viewBox="0 0 890 250">
+        <line x1="90" y1="170" x2="800" y2="170" stroke="#F6EFE3" stroke-opacity=".35" stroke-width="6" stroke-dasharray="18 16"/>
+        <rect x="10" y="90" width="150" height="150" rx="16" fill="#F6EFE3"/><text x="85" y="182" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="34" fill="#141414">HOTEL</text>
+        <rect x="730" y="90" width="150" height="150" rx="16" fill="#F2B705"/><text x="805" y="182" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="34" fill="#141414">HOTEL</text>
+        <g id="suitcase">
+          <rect x="-40" y="-110" width="80" height="20" rx="8" fill="none" stroke="#E3342F" stroke-width="8"/>
+          <rect x="-60" y="-95" width="120" height="150" rx="18" fill="#E3342F"/>
+          <line x1="-25" y1="-80" x2="-25" y2="40" stroke="#141414" stroke-width="6"/><line x1="25" y1="-80" x2="25" y2="40" stroke="#141414" stroke-width="6"/>
+        </g>
+      </svg>
+      <div class="sub a" data-anim="up" data-in="0.4" style="top:1130px">“Takkyubin” from any hotel desk or konbini, ~¥2,000–3,000. Arrives next day.</div>
+      <div class="tag gold a" data-anim="pop" data-in="0.95" style="top:1330px">Ride the Shinkansen hands-free</div>
+      <div class="fine a" data-anim="fade" data-in="1.2" style="top:1455px">Huge bags on the Tokaido Shinkansen need a reserved oversized-luggage seat.</div>
+    </div>
+  </section>
+
+  <!-- 5 TAX FREE -->
+  <section class="scene bg-cream" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">税</div>
+      <div class="num a" data-anim="left" style="color:var(--red)">05</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Shopping</div>
+      <div class="head a" data-anim="up" data-in="0.08">Carry your<br>passport</div>
+      <svg class="a" data-anim="pop" data-in="0.3" style="position:absolute;left:610px;top:820px" width="340" height="440" viewBox="0 0 340 440">
+        <path d="M30 20 h280 v380 l-28 -18 -28 18 -28 -18 -28 18 -28 -18 -28 18 -28 -18 -28 18 -28 -18 -28 18 z" fill="#fff" stroke="#141414" stroke-width="6"/>
+        <rect x="70" y="80" width="200" height="14" rx="7" fill="#141414" opacity=".2"/>
+        <rect x="70" y="120" width="160" height="14" rx="7" fill="#141414" opacity=".2"/>
+        <rect x="70" y="160" width="190" height="14" rx="7" fill="#141414" opacity=".2"/>
+        <g id="stamp" transform="translate(170 280) rotate(-14)">
+          <rect x="-125" y="-62" width="250" height="124" rx="16" fill="none" stroke="#E3342F" stroke-width="10"/>
+          <text x="0" y="26" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="78" fill="#E3342F">-10%</text>
+        </g>
+      </svg>
+      <div class="sub a" data-anim="up" data-in="0.45" style="top:880px;right:520px">Spend ¥5,000+ in one store and the 10% consumption tax comes back.</div>
+      <div class="tag ink a" data-anim="pop" data-in="0.95" style="top:1300px">Keep receipts till the airport</div>
+      <div class="fine a" data-anim="fade" data-in="1.2" style="top:1425px">New since Nov 2026: you pay tax at the till, refund is issued after customs checks your goods on departure.</div>
+    </div>
+  </section>
+
+  <!-- 6 VISIT JAPAN WEB -->
+  <section class="scene bg-red" data-dur="3">
+    <div class="cam">
+      <div class="kanji jp">空</div>
+      <div class="num a" data-anim="left" style="color:var(--cream)">06</div>
+      <div class="label a" data-anim="fade" data-in="0.1">Arrival</div>
+      <div class="head a" data-anim="up" data-in="0.08">Visit Japan Web<br>before landing</div>
+      <svg class="a" data-anim="pop" data-in="0.3" style="position:absolute;left:600px;top:850px" width="380" height="380" viewBox="0 0 380 380">
+        <rect width="380" height="380" rx="30" fill="#F6EFE3"/>
+        <g id="qr" fill="#141414"></g>
+        <rect id="scan" x="20" y="20" width="340" height="10" rx="5" fill="#E3342F"/>
+      </svg>
+      <div class="sub a" data-anim="up" data-in="0.45" style="top:880px;right:520px">One QR code for immigration + customs. Do it on the plane.</div>
+      <div class="tag cream a" data-anim="pop" data-in="0.95" style="top:1300px">Walk past the paper-form line</div>
+    </div>
+  </section>
+
+  <!-- 7 CTA -->
+  <section class="scene bg-ink" data-dur="2.5">
+    <div class="cam">
+      <svg class="a" data-anim="sun" style="position:absolute;left:290px;top:300px" width="500" height="500"><circle cx="250" cy="250" r="230" fill="#E3342F"/></svg>
+      <div class="jp a" data-anim="pop" data-in="0.05" style="position:absolute;left:0;right:0;top:430px;text-align:center;font-size:118px;font-weight:700;color:var(--cream)">いってらっしゃい</div>
+      <div class="a" data-anim="up" data-in="0.2" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:36px;font-weight:600;opacity:.6">“have a good trip”</div>
+      <div class="a" data-anim="up" data-in="0.3" style="position:absolute;left:70px;right:70px;top:900px;text-align:center;font-weight:900;font-size:120px;line-height:.95;letter-spacing:-3px">SAVE THIS<br>FOR THE TRIP</div>
+      <div class="a" data-anim="up" data-in="0.5" style="position:absolute;left:70px;right:70px;top:1170px;text-align:center;font-weight:700;font-size:52px;line-height:1.2;color:var(--gold)">Send it to the friend<br>who's planning it 👀</div>
+      <div class="a tag red" data-anim="pop" data-in="0.8" style="left:50%;top:1380px">Follow for Part 2 → Kyoto</div>
+    </div>
+  </section>
+
+  <div id="flash"></div>
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+let acc=0; const starts=scenes.map(s=>{const st=acc; acc+=parseFloat(s.dataset.dur); return st;});
+window.TOTAL=acc;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-x,3);
+const backOut=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+
+// deterministic QR-ish pattern
+(function(){const g=document.getElementById('qr');let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const N=17,c=340/N;let h='';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=(x<5&&y<5)||(x>11&&y<5)||(x<5&&y>11);
+   if(f){const ox=x<5?0:12,oy=y<5?0:12,dx=x-ox,dy=y-oy;if(dx===0||dx===4||dy===0||dy===4||(dx===2&&dy===2))h+=`<rect x="${20+x*c}" y="${20+y*c}" width="${c}" height="${c}"/>`;}
+   else if(r()>.52)h+=`<rect x="${20+x*c}" y="${20+y*c}" width="${c}" height="${c}"/>`;}
+ g.innerHTML=h;})();
+
+function animEl(el,lt){
+  const d=parseFloat(el.dataset.in||0), type=el.dataset.anim;
+  const p=clamp((lt-d)/0.32), e=easeOut(p);
+  const keepX=el.style.left==='50%'?'translateX(-50%) ':'';
+  let t='',o=1;
+  switch(type){
+    case 'up':   t=`translateY(${(1-e)*90}px)`; o=e; break;
+    case 'left': t=`translateX(${(1-e)*-160}px)`; o=e; break;
+    case 'fade': o=e; break;
+    case 'pop':  {const b=p<=0?0:backOut(p); t=`scale(${0.4+0.6*b})`; o=clamp(p*3); break;}
+    case 'rise': t=`translateY(${(1-e)*300}px)`; break;
+    case 'sun':  {const b=p<=0?0:backOut(p); t=`scale(${0.2+0.8*b})`; break;}
+  }
+  el.style.transform=keepX+t; el.style.opacity=o;
+  if(keepX) el.style.transformOrigin='50% 50%';
+}
+
+window.render=function(t){
+  let i=starts.length-1; while(i>0&&t<starts[i])i--;
+  const lt=t-starts[i], dur=parseFloat(scenes[i].dataset.dur);
+  scenes.forEach((s,k)=>s.style.display=k===i?'block':'none');
+  const sc=scenes[i];
+  // slow push-in + a punch on the cut
+  const punch=1+0.06*Math.exp(-lt*9);
+  sc.querySelector('.cam').style.transform=`scale(${(1+0.045*lt/dur)*punch})`;
+  sc.querySelectorAll('.a').forEach(el=>animEl(el,lt));
+  // strike-through
+  sc.querySelectorAll('[data-strike]').forEach(el=>{const p=easeOut(clamp((lt-parseFloat(el.dataset.strike))/0.25));el.style.setProperty('--w',(p*106)+'%');});
+  // counters
+  sc.querySelectorAll('[data-count]').forEach(el=>{const p=easeOut(clamp((lt-parseFloat(el.dataset.countIn))/0.45));
+    el.textContent=el.dataset.prefix+(Math.round(p*+el.dataset.count/100)*100).toLocaleString('en-US');
+    el.style.opacity=p>0?1:0;});
+  // scene-specific motion
+  const suit=sc.querySelector('#suitcase'); if(suit){const p=easeOut(clamp((lt-0.45)/1.1));suit.setAttribute('transform',`translate(${85+p*720} ${160-Math.abs(Math.sin(p*Math.PI*3))*40})`);}
+  const stamp=sc.querySelector('#stamp'); if(stamp){const p=clamp((lt-0.75)/0.18);const s=p<=0?0:(p<1?2.2-1.2*p:1);stamp.setAttribute('transform',`translate(170 280) rotate(-14) scale(${s})`);stamp.style.opacity=p>0?1:0;}
+  const scan=sc.querySelector('#scan'); if(scan){scan.setAttribute('y',20+((lt*1.6)%1)*340);}
+  const bills=sc.querySelector('.bills'); if(bills){const p=easeOut(clamp((lt-0.6)/0.5));bills.setAttribute('transform',`translate(0 ${(1-p)*90})`);}
+  const wave=sc.querySelector('.wave'); if(wave){wave.style.opacity=0.35+0.65*Math.abs(Math.sin(lt*6));}
+  // HUD progress (tips 1..6 only)
+  const hud=document.getElementById('hud');
+  hud.style.display=(i>=1&&i<=6)?'flex':'none';
+  hud.className=sc.classList.contains('bg-cream')?'dark':'';
+  hud.querySelectorAll('.seg i').forEach((b,k)=>{b.style.width=(k+1<i?100:k+1===i?100*lt/dur:0)+'%';});
+  // white flash on every cut (2 frames)
+  document.getElementById('flash').style.opacity=i>0?clamp(1-lt/0.07)*0.85:0;
+};
+render(0);
+</script>
+</body>
+</html>
